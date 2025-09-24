@@ -1,0 +1,465 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+/* Estilos gerais */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f5f5;
+    overflow-x: hidden;
+}
+
+/* Animação de Entrada (Pokébola) */
+.intro {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #e3350d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.pokeball-container {
+    width: 150px;
+    height: 150px;
+    position: relative;
+}
+.pokeball-top, .pokeball-bottom {
+    width: 100%;
+    height: 75px;
+    background-color: white;
+    border: 8px solid black;
+    border-radius: 75px 75px 0 0;
+    position: absolute;
+    top: 0;
+    transform-origin: bottom center;
+}
+.pokeball-bottom {
+    border-radius: 0 0 75px 75px;
+    top: auto;
+    bottom: 0;
+    transform-origin: top center;
+}
+.pokeball-middle {
+    width: 25px;
+    height: 25px;
+    background-color: white;
+    border: 8px solid black;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+.pokeball-middle::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background-color: black;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+@keyframes open-pokeball {
+    100% { transform: translateY(-100px); }
+}
+@keyframes open-pokeball-bottom {
+    100% { transform: translateY(100px); }
+}
+.animate-pokeball .pokeball-top { animation: open-pokeball 1s forwards; }
+.animate-pokeball .pokeball-bottom { animation: open-pokeball-bottom 1s forwards; }
+.animate-pokeball .pokeball-middle {
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* Conteúdo Principal */
+.main-content {
+    display: none;
+    opacity: 0;
+    animation: fade-in 1s forwards;
+    animation-delay: 1.5s;
+}
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Navbar aprimorada e menu hambúrguer */
+.navbar {
+    background-color: #e3350d;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+.navbar-logo {
+    display: flex;
+    align-items: center;
+}
+.logo {
+    height: 30px;
+    filter: invert(1);
+    margin-right: 10px;
+}
+.navbar h1 {
+    font-size: 1.5em;
+    color: white;
+    margin: 0;
+    text-transform: uppercase;
+}
+.hamburger-menu {
+    display: none;
+    font-size: 1.5em;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+}
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: color 0.3s, transform 0.3s;
+    position: relative;
+}
+.nav-links a:hover {
+    color: #ffd700;
+    transform: translateY(-2px);
+}
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -5px;
+    left: 0;
+    background-color: white;
+    transition: width 0.3s ease-in-out;
+}
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Banner Carrossel */
+.banner-carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    height: 150px;
+    height: 400px; /* Altura reduzida para o carrossel */
+}
+.carousel-track-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+.carousel-track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 300%;
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+.carousel-slide {
+    position: relative;
+    width: 100%;
+    flex-shrink: 0;
+}
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Alterado para 'contain' para mostrar a imagem inteira */
+    object-position: center;
+    display: block;
+}
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 10%;
+    text-align: left;
+}
+.banner-text h2 {
+    font-size: 3em;
+    color: white;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin: 0;
+}
+.banner-text p {
+    font-size: 1.2em;
+    color: white;
+    margin-top: 10px;
+}
+.carousel-nav {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: none;
+    cursor: pointer;
+}
+.carousel-dot.active {
+    background-color: #e3350d;
+}
+
+/* Slogan, Como Funciona, Cartas, Footer */
+.slogan-container {
+    background-color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #e3350d;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.how-it-works-section {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #f0f0f0;
+}
+.how-it-works-section h2 {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.steps-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 20px;
+}
+.step {
+    max-width: 200px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.step-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+.step-icon:hover {
+    transform: scale(1.1);
+}
+.step-icon i {
+    font-size: 3em;
+    color: white;
+}
+.yellow-circle { background-color: #FFD100; }
+.cyan-circle { background-color: #00C4C4; }
+main { padding: 40px 20px; }
+.product-section { margin-bottom: 50px; }
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    justify-content: center;
+}
+.card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+.card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.card h3 { margin: 10px 0; font-size: 1.1em; }
+.card .price { font-size: 1.2em; color: #333; font-weight: bold; }
+.card .condition { 
+    font-size: 0.9em; 
+    font-style: italic; 
+    color: #777; 
+    margin-top: -5px; 
+    margin-bottom: 5px; 
+}
+.card .language {
+    font-size: 0.9em; 
+    font-style: italic; 
+    color: #777; 
+    margin-top: 0;
+    display: flex;
+    align-items: center; /* Alinha verticalmente o texto e a bandeira */
+    justify-content: center;
+    gap: 5px;
+}
+
+/* Novo estilo para a bandeira da carta */
+.card .language-flag {
+    height: 12px;
+    width: auto;
+    border-radius: 2px;
+    border: 1px solid #ccc;
+}
+
+.grade {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: bold;
+    color: white;
+    margin-left: 5px;
+}
+.grade.mint { background-color: #4CAF50; }
+.grade.near-mint { background-color: #8BC34A; }
+.grade.moderately-played { background-color: #FFC107; }
+.grade.heavily-played { background-color: #FF9800; }
+.grade.damage { background-color: #F44336; }
+.buy-button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background-color: #25D366;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.buy-button:hover { background-color: #128C7E; }
+.footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+.footer-content { max-width: 960px; margin: 0 auto; }
+.footer-links a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    transition: color 0.3s;
+}
+.footer-links a:hover { color: #e3350d; }
+
+/* Estilo para o link do autor no rodapé */
+.footer-links .border-footer {
+    display: block; /* Garante que a borda e o padding funcionem corretamente */
+    border-top: 1px solid rgba(255, 255, 255, 0.3); /* Borda superior sutil */
+    padding-top: 10px; /* Espaço entre a borda e o texto */
+    margin-top: 10px; /* Espaço entre o link anterior e a borda */
+    width: fit-content; /* Ajusta a largura ao conteúdo */
+    margin-left: auto; /* Centraliza o elemento */
+    margin-right: auto; /* Centraliza o elemento */
+}
+/* Estilos responsivos */
+@media (max-width: 1024px) {
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 20px;
+        flex-direction: row;
+        text-align: left;
+    }
+    .navbar-logo {
+        justify-content: flex-start;
+        flex-grow: 1;
+    }
+    .hamburger-menu {
+        display: block;
+        margin-left: auto;
+    }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        background-color: #e3350d;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 998;
+    }
+    .nav-links.active {
+        display: flex;
+        transform: translateY(0);
+    }
+    .nav-links li { padding: 15px 0; }
+    
+    .banner-carousel {
+        height: 300px;
+        height: 250px; /* Altura reduzida para tablets */
+    }
+    .banner-overlay { padding-left: 5%; }
+    .banner-text h2 { font-size: 2.2em; }
+    .banner-text p { font-size: 1.1em; }
+    .carousel-nav {
+        bottom: 15px;
+        gap: 8px;
+    }
+    .carousel-dot {
+        width: 10px;
+        height: 10px;
+    }
+    .slogan-container { font-size: 1.2em; }
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+    .navbar { padding: 10px 15px; }
+    .navbar-logo h1 { font-size: 1.2em; }
+    .banner-carousel { height: 220px; }
+    .banner-carousel { height: 200px; /* Altura reduzida para celulares */ }
+    .banner-text h2 { font-size: 1.3em; }
+    .banner-text p { font-size: 0.8em; }
+    .slogan-container { font-size: 1em; }
+    .card-grid { grid-template-columns: 1fr; }
+}

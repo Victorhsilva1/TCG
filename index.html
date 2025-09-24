@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon TCG - Marketplace de Cartas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="intro">
+        <div class="pokeball-container">
+            <div class="pokeball-top"></div>
+            <div class="pokeball-middle"></div>
+            <div class="pokeball-bottom"></div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="navbar">
+            <div class="navbar-logo">
+                <img src="https://logodownload.org/wp-content/uploads/2017/08/pokemon-logo-0.png" alt="Logo Pokémon" class="logo">
+                <h1>TCG Marketplace</h1>
+            </div>
+            <button class="hamburger-menu" aria-label="Abrir menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#featured">Destaques</a></li>
+                    <li><a href="#how-it-works">Como Funciona</a></li>
+                    <li><a href="#all-cards">Todas as Cartas</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <div class="banner-carousel">
+            <div class="carousel-track-container">
+                <ul class="carousel-track">
+                    <li class="carousel-slide">
+                        <img src="./img/banner1.avif" alt="Banner 1: Lançamento Magic Marvel">
+                        <div class="banner-overlay">
+                            <div class="banner-text">
+                                <h2>Lançamento em Nosso Site</h2>
+                                <p>FRETE GRÁTIS<br>5% DE DESCONTO NO PIX</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="carousel-slide">
+                        <img src="./img/banner2.avif" alt="Banner 2: Coleção de Cartas Raras">
+                        <div class="banner-overlay">
+                            <div class="banner-text">
+                                <h2>Cards Raros</h2>
+                                <p>Descubra as cartas que faltam na sua coleção!</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="carousel-slide">
+                        <img src="./img/banner3.avif" alt="Banner 3: Promoções Especiais">
+                        <div class="banner-overlay">
+                            <div class="banner-text">
+                                <h2>Promoções da Semana</h2>
+                                <p>Ofertas exclusivas por tempo limitado!</p>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="carousel-nav">
+                <button class="carousel-dot active"></button>
+                <button class="carousel-dot"></button>
+                <button class="carousel-dot"></button>
+            </div>
+        </div>
+
+        <div class="slogan-container">
+            <p>Seu deck completo. </p>
+            <p> Sua coleção lendária.</p>
+        </div>
+        
+        <main>
+            <section id="how-it-works" class="how-it-works-section">
+                <h2>Como funciona?</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-icon yellow-circle">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <p>Escolha os produtos que mais te interessam de um ou mais vendedores e adicione no carrinho.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon cyan-circle">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <p>Efetue o pagamento para o MYP (PIX, TED, Cartão de Crédito, Depósito ou Boleto)</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon cyan-circle">
+                            <i class="fas fa-truck-fast"></i>
+                        </div>
+                        <p>O vendedor será notificado e enviará os produtos</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon yellow-circle">
+                            <i class="fas fa-thumbs-up"></i>
+                        </div>
+                        <p>Você confirma o recebimento dos produtos aqui no site e qualifica o vendedor</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon cyan-circle">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <p>Nós transferimos o crédito para o vendedor</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="featured" class="product-section">
+                <h2>Cartas em Destaque</h2>
+                <div id="featured-cards" class="card-grid">
+                    </div>
+            </section>
+            
+            <section id="all-cards" class="product-section">
+                <h2>Todas as Cartas</h2>
+                <div id="all-cards-container" class="card-grid">
+                    </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 Pokémon TCG Marketplace. Todos os direitos reservados.</p>
+                <div class="footer-links">
+                    <a href="https://wa.me/5511950508930" target="_blank">Fale Conosco</a>
+                    <br>
+                    <a href="politica-de-privacidade.html">Política de Privacidade</a>
+                    <br>
+                    <a href="https://www.linkedin.com/in/victorhugorochadasilva" target="_blank" class="border-footer">Site feito por: Victor Hugo Rocha da Silva</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
